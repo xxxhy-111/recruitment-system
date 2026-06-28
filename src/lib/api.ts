@@ -173,8 +173,19 @@ function getMockResponse(endpoint: string, options: RequestInit = {}): ApiRespon
     return { success: true };
   }
 
-  if (endpoint.includes('/stats/dashboard')) {
-    return { success: true, data: mockData.stats };
+    if (endpoint.includes('/stats/dashboard')) {
+    return {
+      success: true,
+      summary: {
+        publishedJobs: mockData.stats.total_jobs,
+        totalApplications: mockData.stats.total_applications,
+        pendingApplications: mockData.stats.applications_by_status.find((s: any) => s.name === '待处理')?.value || 0,
+        totalInterviews: mockData.stats.total_interviews,
+      },
+      recentJobs: mockData.jobs.slice(0, 3),
+      recentApplications: mockData.applications.slice(0, 5),
+      upcomingInterviews: mockData.interviews.filter((i: any) => i.status === 'scheduled').slice(0, 3),
+    };
   }
   if (endpoint.includes('/stats')) {
     return { success: true, data: mockData.stats };
