@@ -172,8 +172,7 @@ function getMockResponse(endpoint: string, options: RequestInit = {}): ApiRespon
   if (endpoint.includes('/interviews') && method === 'DELETE') {
     return { success: true };
   }
-
-    if (endpoint.includes('/stats/dashboard')) {
+  if (endpoint.includes('/stats/dashboard')) {
     return {
       success: true,
       summary: {
