@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, onMounted, computed } from 'vue';
 import { api } from '@/lib/api';
 import AppLayout from '@/components/AppLayout.vue';
 import {
@@ -73,8 +73,6 @@ const statsCards = computed(() => [
     textColor: 'text-purple-600',
   },
 ]);
-
-import { computed } from 'vue';
 import { useRouter } from 'vue-router';
 const router = useRouter();
 
